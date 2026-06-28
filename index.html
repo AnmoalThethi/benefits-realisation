@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10: Strategic Benefits Realisation & AI Scaling</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Modern 3D Flip Card Effect */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0d9488;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-teal-500 selection:text-slate-950">
+
+    <!-- Header Navigation Bar / Sticky Breadcrumbs -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Title -->
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/30">
+                        <i class="fa-solid fa-graduation-cap text-lg"></i>
+                    </span>
+                    <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent hidden sm:inline-block">
+                        Module 10 Study Suite
+                    </span>
+                </div>
+
+                <!-- Breadcrumbs & Navigation -->
+                <nav class="flex items-center space-x-1 text-xs md:text-sm text-slate-400 overflow-x-auto whitespace-nowrap scrollbar-none py-1">
+                    <a href="#intro" class="hover:text-teal-400 transition-colors duration-200 px-2 py-1 rounded-md hover:bg-slate-800 flex items-center gap-1">
+                        <i class="fa-solid fa-house text-xs"></i> Intro
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                    <a href="#glossary" class="hover:text-teal-400 transition-colors duration-200 px-2 py-1 rounded-md hover:bg-slate-800">
+                        Glossary
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                    <a href="#short-quiz" class="hover:text-teal-400 transition-colors duration-200 px-2 py-1 rounded-md hover:bg-slate-800">
+                        Short Quiz
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                    <a href="#mcq-carousel" class="hover:text-teal-400 transition-colors duration-200 px-2 py-1 rounded-md hover:bg-slate-800">
+                        MCQs
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                    <a href="#matching-game" class="hover:text-teal-400 transition-colors duration-200 px-2 py-1 rounded-md hover:bg-slate-800">
+                        Matching Game
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+        
+        <!-- Intro & Hero Section -->
+        <section id="intro" class="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-900/20 border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-teal-500/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                <div class="space-y-4 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-award"></i> EPA Preparation Hub
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
+                        Strategic Benefits Realisation <br>&amp; Management Study Suite
+                    </h1>
+                    <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+                        An immersive environment to master benefits realisation, professional collaboration systems, and scaling frameworks based on the Module 10 curriculum and the legendary Ping An case study.
+                    </p>
+                    
+                    <!-- Aims and Objectives Accordion -->
+                    <div class="bg-slate-950/60 rounded-2xl border border-slate-800 p-4 space-y-3">
+                        <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-teal-400"></i>
+                            Aims &amp; Objectives of this Guide:
+                        </h3>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm text-slate-400">
+                            <li class="flex items-start gap-2">
+                                <span class="text-teal-500 mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></span>
+                                <span><strong>Deepen Learning:</strong> Interact with the frameworks actively instead of passive reading.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-teal-500 mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></span>
+                                <span><strong>Challenge Understanding:</strong> Draft responses, answer real-world scenarios, and check immediately.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-teal-500 mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></span>
+                                <span><strong>Consolidate Knowledge:</strong> Re-test terms and definitions through gamified matching algorithms.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-teal-500 mt-1"><i class="fa-solid fa-circle-check text-[10px]"></i></span>
+                                <span><strong>EPA Alignment:</strong> Refined focus on KSB criteria to boost your end-point assessment discussions.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Author Profile Widget -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-6 md:w-80 flex flex-col items-center justify-center text-center shadow-xl shrink-0 self-stretch">
+                    <div class="relative mb-4">
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-3xl shadow-lg">
+                            AT
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-teal-500 text-white rounded-full flex items-center justify-center text-xs border-2 border-slate-950">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                    <span class="text-xs text-teal-400 uppercase font-bold tracking-widest mb-1">Author &amp; Architect</span>
+                    <h3 class="font-extrabold text-white text-lg">Anmoal Thethi</h3>
+                    <p class="text-xs text-slate-500 mb-4">Strategic AI Value Consultant</p>
+                    <a href="https://www.linkedin.com/in/anmoal-singh-thethi/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl transition-all duration-300 shadow-lg shadow-teal-500/10 hover:shadow-teal-500/20 w-full justify-center text-sm">
+                        <i class="fa-brands fa-linkedin text-base"></i>
+                        Connect on LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Usability Guidance Alert -->
+        <div class="bg-slate-900 border-l-4 border-teal-500 rounded-r-2xl p-4 flex items-start gap-3 shadow-lg">
+            <span class="text-teal-400 text-lg mt-0.5"><i class="fa-solid fa-circle-info"></i></span>
+            <div>
+                <h4 class="font-bold text-white text-sm">How to use this interactive study suite:</h4>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Scroll down or use the breadcrumb nav to move between segments. All sections feature real-time validation, tracking, and save your progress temporarily. Complete the quizzes to generate your custom downloadable progress dossier at the bottom of the page.
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 1: Glossary Flashcards -->
+        <section id="glossary" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="space-y-1">
+                    <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-teal-400"></i> Terminology Mastery Hub
+                    </h2>
+                    <p class="text-slate-400 text-sm">
+                        Flip through the core dictionary of Benefits Realisation. <strong class="text-teal-400">Interactive:</strong> Click any card to flip and view its comprehensive strategic definition.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-500 flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
+                    <span>14 Critical Terms Loaded</span>
+                </div>
+            </div>
+
+            <!-- Flashcards Grid -->
+            <div id="flashcards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dynamically injected by JS for maximum content integrity -->
+            </div>
+        </section>
+
+        <!-- Section 2: Short Answer Carousel -->
+        <section id="short-quiz" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl">
+            <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-teal-400"></i> Active Draft &amp; Compare Suite
+                    </h2>
+                    <p class="text-slate-400 text-sm">
+                        <strong class="text-teal-400">Interactive:</strong> Type your answer into the workspace. The master answer key will unlock immediately upon making an attempt (typing at least 15 characters).
+                    </p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 px-4 py-2 rounded-xl text-center shrink-0">
+                    <span id="short-progress-text" class="text-xs font-bold text-teal-400">Question 1 of 10</span>
+                    <div class="w-32 bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                        <div id="short-progress-bar" class="bg-teal-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Box -->
+            <div class="relative bg-slate-950 rounded-2xl p-6 border border-slate-800/80 min-h-[400px] flex flex-col justify-between">
+                
+                <div class="space-y-4">
+                    <!-- Question Display -->
+                    <div class="space-y-2">
+                        <span class="text-xs text-teal-400 uppercase tracking-widest font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Strategic Focus
+                        </span>
+                        <h3 id="short-question-title" class="text-lg md:text-xl font-bold text-white leading-snug">
+                            Loading Question...
+                        </h3>
+                    </div>
+
+                    <!-- User Textarea -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Your Draft Response (Aim for 2-3 Sentences)</label>
+                        <textarea id="short-user-input" rows="4" class="w-full bg-slate-900 border border-slate-800 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 rounded-xl p-4 text-slate-200 text-sm transition-all duration-200 outline-none resize-none" placeholder="Draft your answer here to prove you understand the concepts..."></textarea>
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="char-counter" class="text-slate-500">0 / 15 characters minimum</span>
+                            <span class="text-slate-500 text-[11px]"><i class="fa-solid fa-keyboard"></i> Active Entry Workspace</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unlocked Answer Box -->
+                <div id="short-answer-feedback" class="hidden mt-6 bg-slate-900 border border-teal-500/20 rounded-xl p-5 space-y-3 transition-all duration-300">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md font-semibold">
+                            <i class="fa-solid fa-lock-open"></i> Core Concept Master Key Unlocked
+                        </span>
+                        <button id="mark-confident-btn" class="text-xs font-bold text-slate-400 hover:text-teal-400 flex items-center gap-1 transition-colors">
+                            <i class="fa-regular fa-square"></i> Mark as Confident
+                        </button>
+                    </div>
+                    <p id="short-official-answer" class="text-sm text-slate-300 leading-relaxed italic border-l-2 border-teal-500 pl-3">
+                        Official Answer
+                    </p>
+                </div>
+
+                <!-- Carousel Actions Controls -->
+                <div class="mt-8 flex items-center justify-between border-t border-slate-800/80 pt-4 gap-4">
+                    <button id="short-prev-btn" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 transition-all disabled:opacity-50 disabled:pointer-events-none">
+                        <i class="fa-solid fa-chevron-left"></i> Previous Question
+                    </button>
+                    
+                    <button id="short-reveal-btn" disabled class="bg-teal-500 hover:bg-teal-600 disabled:bg-slate-800 disabled:text-slate-600 disabled:border-slate-850 border border-transparent text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-unlock"></i> Reveal Master Key
+                    </button>
+
+                    <button id="short-next-btn" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 transition-all">
+                        Next Question <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: MCQ Carousel -->
+        <section id="mcq-carousel" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl">
+            <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-teal-400"></i> Multiple-Choice Sandbox
+                    </h2>
+                    <p class="text-slate-400 text-sm">
+                        <strong class="text-teal-400">Interactive:</strong> Choose an option to receive immediate feedback breaking down incorrect distractors and confirming correct choices. Use hints when stuck.
+                    </p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 px-4 py-2 rounded-xl text-center shrink-0">
+                    <span id="mcq-progress-text" class="text-xs font-bold text-teal-400">Question 1 of 10</span>
+                    <div class="w-32 bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                        <div id="mcq-progress-bar" class="bg-teal-500 h-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MCQ Slide Arena -->
+            <div class="relative bg-slate-950 rounded-2xl p-6 border border-slate-800/80 min-h-[420px] flex flex-col justify-between">
+                <div class="space-y-6">
+                    <!-- MCQ Title -->
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="text-xs text-teal-400 font-bold tracking-widest uppercase flex items-center gap-1">
+                                <i class="fa-solid fa-circle-nodes"></i> Business Scenario Assessment
+                            </span>
+                            <h3 id="mcq-question-text" class="text-lg md:text-xl font-bold text-white leading-snug">
+                                Loading Question Text...
+                            </h3>
+                        </div>
+                        <button id="mcq-hint-btn" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 shrink-0">
+                            <i class="fa-regular fa-lightbulb"></i> Hint
+                        </button>
+                    </div>
+
+                    <!-- Hint Box (Hidden by Default) -->
+                    <div id="mcq-hint-box" class="hidden bg-amber-500/5 border border-amber-500/10 rounded-xl p-4 text-xs md:text-sm text-amber-300 leading-relaxed">
+                        <strong>Hint:</strong> <span id="mcq-hint-content">Loading...</span>
+                    </div>
+
+                    <!-- Options Grid (Single Option Selection) -->
+                    <div id="mcq-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Options injected by JS -->
+                    </div>
+
+                    <!-- Feedback Box (Hidden by default) -->
+                    <div id="mcq-feedback-box" class="hidden bg-slate-900 border rounded-xl p-5 space-y-2 transition-all duration-300">
+                        <div class="flex items-center gap-2">
+                            <span id="mcq-feedback-badge" class="px-2 py-0.5 rounded text-xs font-bold"></span>
+                        </div>
+                        <p id="mcq-feedback-text" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Footer Carousel Controls -->
+                <div class="mt-8 flex items-center justify-between border-t border-slate-800/80 pt-4 gap-4">
+                    <button id="mcq-prev-btn" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 transition-all">
+                        <i class="fa-solid fa-chevron-left"></i> Previous Question
+                    </button>
+                    
+                    <span id="mcq-score-badge" class="text-xs text-slate-400 font-semibold bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+                        Running Score: <strong class="text-teal-400" id="mcq-running-score">0 / 0</strong>
+                    </span>
+
+                    <button id="mcq-next-btn" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 transition-all">
+                        Next Question <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Term & Definition Matching Game -->
+        <section id="matching-game" class="space-y-6">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                    <i class="fa-solid fa-puzzle-piece text-teal-400"></i> Gamified Terminology Matcher
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    <strong class="text-teal-400">Interactive:</strong> Tap a <span class="text-teal-400">Term Block</span> on the left, then tap its matching <span class="text-emerald-400">Definition Slot</span> on the right. Hit "Check Answer Evaluation" to confirm your accuracy. Works smoothly on mouse and touch screens!
+                </p>
+            </div>
+
+            <!-- Interactive Matching Board -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left: Terms Column (5 cols) -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider flex items-center gap-1.5 mb-2">
+                        <i class="fa-solid fa-tags text-teal-400"></i> Key Terms (Source List)
+                    </h3>
+                    <div id="game-terms-column" class="flex flex-wrap lg:flex-col gap-2.5 max-h-[600px] overflow-y-auto pr-2">
+                        <!-- Terms injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right: Definitions Column (8 cols) -->
+                <div class="lg:col-span-8 space-y-3">
+                    <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider flex items-center gap-1.5 mb-2">
+                        <i class="fa-solid fa-list-check text-emerald-400"></i> Core Business Definitions
+                    </h3>
+                    <div id="game-definitions-container" class="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+                        <!-- Definitions mapped here -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Game Performance Bar -->
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-teal-500/10 text-teal-400 border border-teal-500/20 px-3 py-1.5 rounded-xl font-bold text-xs" id="game-score-label">
+                        Matches Assigned: 0 / 14
+                    </div>
+                    <span id="game-eval-text" class="text-xs text-slate-400">Assign all terms to definitions to check your scorecard.</span>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button id="game-reset-btn" class="w-full sm:w-auto text-xs font-bold text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700 bg-slate-950 px-4 py-2.5 rounded-xl transition-all">
+                        Reset Matching Board
+                    </button>
+                    <button id="game-check-btn" class="w-full sm:w-auto text-xs font-bold text-slate-950 bg-teal-500 hover:bg-teal-600 px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-teal-500/10">
+                        Check Answer Evaluation
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Download & Study Dossier Exporter -->
+        <section id="exporter" class="bg-gradient-to-r from-slate-900 via-slate-900 to-brand-900/20 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 text-center shadow-xl">
+            <div class="max-w-2xl mx-auto space-y-4">
+                <span class="inline-flex items-center gap-1.5 text-xs text-teal-400 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-circle-arrow-down"></i> Portfolio Asset Synthesis
+                </span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white">Your Live Custom Progress Dossier</h2>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    By answering the active challenges and verifying your definitions, you build a custom study portfolio. Use the button below to review your overall results, draft notes, and save/print your study artifact as a local PDF.
+                </p>
+                
+                <!-- Quick Metric Summary -->
+                <div class="grid grid-cols-3 gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 text-left">
+                    <div>
+                        <span class="block text-[10px] text-slate-500 uppercase tracking-wider">Short Answers Drafted</span>
+                        <strong class="text-base text-teal-400" id="stat-short-answers">0 / 10</strong>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-500 uppercase tracking-wider">MCQ Accuracy Score</span>
+                        <strong class="text-base text-teal-400" id="stat-mcq-score">0%</strong>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] text-slate-500 uppercase tracking-wider">Match Game Correct</span>
+                        <strong class="text-base text-teal-400" id="stat-match-score">0 / 14</strong>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button id="export-dossier-btn" class="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-600 text-slate-950 font-extrabold px-8 py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-teal-500/10 hover:shadow-teal-500/20 hover:-translate-y-0.5">
+                        <i class="fa-solid fa-file-pdf text-lg"></i>
+                        Download Comprehensive Study Report (PDF/Print)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-slate-500 text-xs space-y-2">
+            <p>Module 10 Study Suite: Strategic Benefits Realisation and Management</p>
+            <p>&copy; 2026 Anmoal Thethi. Built for Enterprise AI Portfolio Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Data Models & Operations Engine -->
+    <script>
+        // 1. Data Definitions
+        const GlossaryData = [
+            { term: "Benefits Management", def: "The process of identifying, planning, tracking, and ensuring that the intended positive impacts of a project are achieved." },
+            { term: "Benefits Realisation", def: "The specific stage where planned benefits are measured and confirmed to have been delivered after deployment." },
+            { term: "CATWOE", def: "A business analysis technique used to identify and document recommendations for change (Clients, Actors, Transformation, Worldview, Owner, Environment)." },
+            { term: "Horizontal Scaling", def: "Expanding AI initiatives into new, different areas or departments across the business." },
+            { term: "Intangible Benefits", def: "Positive project outcomes that are valuable but difficult to quantify financially, such as brand image or customer experience." },
+            { term: "KPI Dashboard", def: "A communication tool used to track core metrics (e.g., success rates, usage) to allow for objective, data-driven decision-making." },
+            { term: "Model Drift", def: "Gradual changes in real-world data that lead to a degradation in AI performance over time." },
+            { term: "MOSCOW", def: "A prioritization technique used in business analysis (Must have, Should have, Could have, Won't have)." },
+            { term: "Psychological Safety", def: "A work environment where participants feel comfortable contributing, taking risks, and being themselves without fear of negative consequences." },
+            { term: "Retrospective (Retro)", def: "A meeting held after a project or phase to debrief and identify improvements for future iterations." },
+            { term: "ROI (Return on Investment)", def: "A measure used to evaluate the efficiency of an investment, calculated by comparing the benefit achieved against the resources spent." },
+            { term: "Tangible Benefits", def: "Directly quantifiable improvements delivered by a project, often measured in financial terms like cost savings or revenue gains." },
+            { term: "Vertical Scaling", def: "Enhancing the sophistication and depth of an AI application within its original area of use to drive higher value." },
+            { term: "Workshop", def: "An ad-hoc forum for subject matter experts and stakeholders to problem-solve, brainstorm, and develop solutions." }
+        ];
+
+        const ShortAnswerQuestions = [
+            {
+                q: "What is the fundamental difference between a project objective and a project benefit in an AI initiative?",
+                ans: "An objective is what the project sets out to do, such as implementing a specific AI tool. A benefit is the actual value or measurable improvement realized by the organization as a result of that objective, such as a 15% reduction in costs."
+            },
+            {
+                q: "How does \"benefits management\" differ from the specific stage known as \"benefits realisation\"?",
+                ans: "Benefits management is the overarching, end-to-end process of identifying, planning, and overseeing potential project impacts. Benefits realisation is the specific stage within that process where the planned benefits are actually achieved and measured against targets."
+            },
+            {
+                q: "Identify and define the two main categories of benefits used to measure AI project success.",
+                ans: "Benefits are categorized as \"Tangible,\" which are directly quantifiable (e.g., reduced operational costs or faster resolution times), and \"Intangible,\" which are valuable but harder to quantify financially (e.g., improved employee morale or customer satisfaction)."
+            },
+            {
+                q: "Why is it critical to establish a \"baseline\" during the \"Define\" stage of the Benefits Management Lifecycle?",
+                ans: "Establishing a pre-launch baseline allows an organization to have a clear point of comparison for future data. Without this starting point, it is impossible to accurately measure the degree of improvement or success once the AI tool is deployed."
+            },
+            {
+                q: "Explain the concept of \"benefit decay\" as it relates to scaling AI systems.",
+                ans: "Benefit decay refers to the erosion of realized value—such as declining resolution rates caused by \"model drift.\" This occurs when gradual changes in real-world data degrade the AI's performance over time, requiring proactive monitoring and retraining."
+            },
+            {
+                q: "According to the Ping An case study, why is \"vertical scaling\" recommended before \"horizontal scaling\"?",
+                ans: "Vertical scaling involves deepening the sophistication and value of AI within a single application area first. This builds solid evidence of value and organizational confidence before horizontally expanding the AI into entirely new and different business departments."
+            },
+            {
+                q: "What role does a \"Steerco\" (Steering Committee) play in the communication and governance of a project?",
+                ans: "A Steering Committee provides strategic advice and ensures that project outputs align with broader business objectives. They monitor progress and have the authority to approve changes related to the project's scope or budget."
+            },
+            {
+                q: "Describe the \"Identify\" stage of the Benefits Management Lifecycle.",
+                ans: "This initial stage involves linking potential project benefits to strategic business goals and assessing their feasibility. It includes defining the project scope, identifying key stakeholders, and determining what outcomes are expected."
+            },
+            {
+                q: "What are \"norms\" in a professional team environment, and why are they important for high-functioning teams?",
+                ans: "Norms are the rules or expectations that regulate behavior within a group, such as how team members disagree or which communication mediums are used. They are essential for building trust and psychological safety, which allow teams to innovate and handle conflicts effectively."
+            },
+            {
+                q: "How can AI initiatives drive impact specifically for an organization's resource management?",
+                ans: "AI projects optimize resource management by defining and tracking adoption benefits to improve operational efficiency. This ensures that personnel and financial investments are allocated to the most impactful areas, ultimately boosting competitive advantage."
+            }
+        ];
+
+        const MCQQuestions = [
+            {
+                q: "Which of the following best describes the difference between a project objective and a project benefit in an AI initiative?",
+                options: {
+                    A: "An objective is financially quantifiable, while a benefit is not.",
+                    B: "An objective is the goal the project aims to achieve, whereas a benefit is the measurable value derived from it.",
+                    C: "An objective is set during the \"Realise\" phase, while a benefit is set in the \"Identify\" phase.",
+                    D: "An objective is only relevant to the technical team, while benefits are only relevant to business stakeholders."
+                },
+                correct: "B",
+                hint: "Think about the difference between what you are trying to build and why building it actually matters to the business.",
+                feedback: "Option B is correct because an objective is what you set out to do (e.g., implement an AI tool to handle customer enquiries), while a benefit is the tangible or intangible value you realise as a result (e.g., a 15% reduction in operating costs). Option A is incorrect because benefits can absolutely be financially quantifiable. Option C is incorrect because both are established early in a project. Option D is incorrect because both objectives and benefits require alignment across both technical and business stakeholders to ensure success."
+            },
+            {
+                q: "What is the correct chronological order of the five stages in the Benefits Management Lifecycle?",
+                options: {
+                    A: "Plan, Identify, Define, Realise, Track",
+                    B: "Identify, Define, Plan, Track, Realise",
+                    C: "Define, Plan, Track, Identify, Realise",
+                    D: "Identify, Plan, Define, Realise, Track"
+                },
+                correct: "B",
+                hint: "You must figure out what you want to achieve conceptually before you can put the specifics on paper, schedule the work, measure it in real-time, and finally evaluate your success.",
+                feedback: "Option B is correct. The five stages of the Benefits Management Lifecycle are 1) Identify the scope, 2) Define the benefits in detail, 3) Plan activities and resources, 4) Track progress and monitor results, and 5) Realise and evaluate final delivered benefits. The other options scramble this logical progression."
+            },
+            {
+                q: "According to the Ping An case study, what scaling strategy did they employ to ensure their AI initiatives were grounded in demonstrated business value?",
+                options: {
+                    A: "Scaling horizontally across all departments simultaneously before scaling vertically.",
+                    B: "Deploying 400 AI use cases concurrently as a large-scale pilot.",
+                    C: "Scaling vertically to deepen value in one area before scaling horizontally into new areas.",
+                    D: "Focusing exclusively on intangible benefits before moving to financial metrics."
+                },
+                correct: "C",
+                hint: "Consider whether it is safer to prove success deeply in one specific domain before expanding an initiative broadly across an entire enterprise.",
+                feedback: "Option C is correct. A key lesson from Ping An's approach was to scale vertically (e.g., enhancing their customer service chatbot) before scaling horizontally into entirely new areas like claims processing. Options A & B are incorrect because Ping An started small with a focused pilot. Option D is incorrect because their initial pilot tracked highly specific, measurable benefits."
+            },
+            {
+                q: "What is \"benefit decay\" in the context of a scaling AI chatbot, and what causes it?",
+                options: {
+                    A: "The sudden failure of a system due to a routine software update.",
+                    B: "The gradual erosion of realized benefits due to model drift caused by changes in real-world data.",
+                    C: "Stakeholders losing interest in the project over a long timeline.",
+                    D: "A reduction in ROI because the project went significantly over budget during the planning phase."
+                },
+                correct: "B",
+                hint: "AI models rely on data to make predictions. If the real world changes but the model does not, how might this affect performance over time without the system explicitly breaking?",
+                feedback: "Option B is correct. Benefit decay in AI projects often happens due to model drift, where gradual changes in real-world data degrade the AI's performance, subtly eroding benefits like resolution rates without an obvious system failure. Option A is incorrect because model drift is gradual. Options C & D are incorrect as they refer to stakeholder and budgeting issues."
+            },
+            {
+                q: "Which formal communication structure is typically held quarterly and aims to provide advice, ensure delivery of project outputs, and make sure projects align with business objectives?",
+                options: {
+                    A: "Stand up meeting",
+                    B: "Sprint planning meeting",
+                    C: "Steerco (Steering Committee) meeting",
+                    D: "Retrospective meeting"
+                },
+                correct: "C",
+                hint: "Think of a high-level governance meeting that focuses on the overall direction, budget, and scope rather than day-to-day task co-ordination.",
+                feedback: "Option C is correct. A Steerco (Steering Committee) meeting is typically held quarterly to provide governance advice, monitor overall progress, and approve changes to scope or budget. Option A is daily. Option B is for sprints. Option D is for post-project reflection."
+            },
+            {
+                q: "In the context of an AI-powered Customer Service Chatbot, which of the following is an example of an intangible benefit?",
+                options: {
+                    A: "Reduced operational costs",
+                    B: "Faster average query resolution times",
+                    C: "Increased agent capacity",
+                    D: "Improved customer satisfaction (CSAT) scores"
+                },
+                correct: "D",
+                hint: "Look for the option that represents a highly valuable impact but is harder to quantify in direct, immediate financial terms compared to time or cost savings.",
+                feedback: "Option D is correct. Intangible benefits are harder to quantify financially but remain highly valuable, such as CSAT scores, enhanced customer experience, or employee morale. Options A, B, and C are tangible because they can be directly calculated or quantified in terms of money, minutes, or resources."
+            },
+            {
+                q: "According to the EPA preparation materials, which of the following is NOT listed as one of the four core criteria of a high-functioning team?",
+                options: {
+                    A: "Trust",
+                    B: "Constant face-to-face communication",
+                    C: "Clear roles, responsibilities, and accountability",
+                    D: "Collective goals"
+                },
+                correct: "B",
+                hint: "While interacting effectively is essential, consider whether a specific medium of interaction is a hard requirement for modern teams.",
+                feedback: "Option B is correct (as the false statement). Collaboration norms can include various mediums (calling, Slack, Zoom, etc.), meaning face-to-face communication is not a strict requirement. Options A, C, and D are explicit core criteria listed for high-performing teams."
+            },
+            {
+                q: "The AIBV Module 10 Project consists of two main tasks. What are the primary focuses of these two tasks?",
+                options: {
+                    A: "Task 1: Building a machine learning model; Task 2: Writing the Python code.",
+                    B: "Task 1: Benefits management and realisation; Task 2: Reflecting on communication and professional practices.",
+                    C: "Task 1: Conducting a PESTLE analysis; Task 2: Creating a KPI dashboard.",
+                    D: "Task 1: Scaling Ping An's chatbot; Task 2: Budgeting for enterprise AI."
+                },
+                correct: "B",
+                hint: "This module is entirely focused on the strategic value of AI and how you work with stakeholders, rather than the technical coding or budgeting.",
+                feedback: "Option B is correct. Task 1 requires defining and tracking benefits using the lifecycle, while Task 2 requires reflection on communication strategies and professional behaviors. This is strategic, not coding (Option A) or generic dashboarding (Option C)."
+            },
+            {
+                q: "When analysing and documenting options and recommendations for change, you can use various business analysis techniques. Which of the following is an example of such a technique explicitly mentioned in the EPA preparation hub?",
+                options: {
+                    A: "CATWOE analysis",
+                    B: "Steerco modelling",
+                    C: "Model drift analysis",
+                    D: "Retrospective tracking"
+                },
+                correct: "A",
+                hint: "Look for the acronym that represents a specific problem-solving framework used by business analysts to understand multiple business perspectives.",
+                feedback: "Option A is correct. CATWOE (Clients, Actors, Transformation, Worldview, Owner, Environment) is explicitly listed as a business analysis technique to document recommendations. Options B & D are communication protocols, while Option C is an AI optimization task."
+            },
+            {
+                q: "What is the primary goal of a Retro (Retrospective) or reflection meeting?",
+                options: {
+                    A: "To establish the daily status of a project and coordinate the team.",
+                    B: "To debrief after a project or sprint with the goal of improving future processes based on learnings.",
+                    C: "To brainstorm ideas for a completely new, unrelated project.",
+                    D: "To approve changes related to scope or budget with the project sponsor."
+                },
+                correct: "B",
+                hint: "This meeting happens after the work is done and focuses on 'how we worked together' rather than 'what we are doing today.'",
+                feedback: "Option B is correct. A retrospective is held after a project or sprint to debrief, allowing teams to improve future collaborations based on learnings. Option A describes a stand-up. Option C is for workshops. Option D is for Steering Committees."
+            }
+        ];
+
+        // 2. Application State Manager
+        const AppState = {
+            shortIdx: 0,
+            shortAnswers: Array(10).fill(""),
+            shortConfidence: Array(10).fill(false),
+            mcqIdx: 0,
+            mcqAnswers: Array(10).fill(null), // tracks selected option key (e.g. 'A')
+            matchingSelections: {
+                selectedTerm: null,
+                matches: {} // maps glossaryTermIndex -> matchingDefinitionIndex
+            }
+        };
+
+        // 3. Document Loader and Injector
+        window.addEventListener("DOMContentLoaded", () => {
+            initGlossary();
+            initShortAnswerCarousel();
+            initMCQCarousel();
+            initMatchingGame();
+            updateStats();
+        });
+
+        // Initialize Glossary Flashcards
+        function initGlossary() {
+            const container = document.getElementById("flashcards-container");
+            container.innerHTML = "";
+            
+            // Map icons based on terms for visual metaphor
+            const icons = {
+                "Benefits Management": "fa-diagram-project",
+                "Benefits Realisation": "fa-chart-line",
+                "CATWOE": "fa-magnifying-glass-chart",
+                "Horizontal Scaling": "fa-arrows-left-right",
+                "Intangible Benefits": "fa-heart",
+                "KPI Dashboard": "fa-gauge",
+                "Model Drift": "fa-chart-area",
+                "MOSCOW": "fa-list-ol",
+                "Psychological Safety": "fa-shield-halved",
+                "Retrospective (Retro)": "fa-repeat",
+                "ROI (Return on Investment)": "fa-sack-dollar",
+                "Tangible Benefits": "fa-coins",
+                "Vertical Scaling": "fa-arrows-up-down",
+                "Workshop": "fa-people-group"
+            };
+
+            GlossaryData.forEach((item, index) => {
+                const icon = icons[item.term] || "fa-book";
+                const card = document.createElement("div");
+                card.className = "flip-card h-44 cursor-pointer";
+                card.innerHTML = `
+                    <div class="flip-card-inner h-full w-full transition-all duration-500 shadow-md hover:shadow-teal-500/10">
+                        <!-- Front Face -->
+                        <div class="flip-card-front bg-slate-900 border border-slate-800 p-5 flex flex-col justify-between text-left h-full">
+                            <span class="text-teal-400 text-2xl"><i class="fa-solid ${icon}"></i></span>
+                            <div>
+                                <h3 class="font-extrabold text-white text-base">${item.term}</h3>
+                                <p class="text-[10px] text-slate-500 mt-1 uppercase tracking-wider">Tap to reveal definition</p>
+                            </div>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="flip-card-back bg-brand-900/30 border border-teal-500/40 p-5 flex flex-col justify-between text-left h-full">
+                            <p class="text-xs md:text-sm text-slate-200 leading-relaxed font-medium">${item.def}</p>
+                            <span class="text-[10px] text-teal-400 font-bold tracking-widest uppercase">Glossary Card #${index + 1}</span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener("click", () => {
+                    card.classList.toggle("flipped");
+                });
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize Short-Answer Carousel System
+        function initShortAnswerCarousel() {
+            const qTitle = document.getElementById("short-question-title");
+            const textInput = document.getElementById("short-user-input");
+            const progressText = document.getElementById("short-progress-text");
+            const progressBar = document.getElementById("short-progress-bar");
+            const revealBtn = document.getElementById("short-reveal-btn");
+            const officialAnsBox = document.getElementById("short-answer-feedback");
+            const officialAnsText = document.getElementById("short-official-answer");
+            const charCounter = document.getElementById("char-counter");
+            const confidenceBtn = document.getElementById("mark-confident-btn");
+
+            function render() {
+                const currentQuestion = ShortAnswerQuestions[AppState.shortIdx];
+                qTitle.innerText = `${AppState.shortIdx + 1}. ${currentQuestion.q}`;
+                
+                // Set stored input
+                textInput.value = AppState.shortAnswers[AppState.shortIdx];
+                
+                // Update Progress metrics
+                progressText.innerText = `Question ${AppState.shortIdx + 1} of 10`;
+                progressBar.style.width = `${((AppState.shortIdx + 1) / 10) * 100}%`;
+
+                // Handle text change rules
+                handleInputChange(textInput.value);
+
+                // Update confidence check box indicator
+                updateConfidenceBtn();
+            }
+
+            function handleInputChange(text) {
+                AppState.shortAnswers[AppState.shortIdx] = text;
+                const charLen = text.trim().length;
+                charCounter.innerText = `${charLen} / 15 characters minimum`;
+
+                if (charLen >= 15) {
+                    revealBtn.removeAttribute("disabled");
+                    revealBtn.classList.remove("bg-slate-800", "text-slate-600");
+                    revealBtn.classList.add("bg-teal-500", "text-slate-950", "hover:bg-teal-600");
+                } else {
+                    revealBtn.setAttribute("disabled", "true");
+                    revealBtn.classList.add("bg-slate-800", "text-slate-600");
+                    revealBtn.classList.remove("bg-teal-500", "text-slate-950", "hover:bg-teal-600");
+                    officialAnsBox.classList.add("hidden");
+                }
+                updateStats();
+            }
+
+            textInput.addEventListener("input", (e) => handleInputChange(e.target.value));
+
+            revealBtn.addEventListener("click", () => {
+                const currentQuestion = ShortAnswerQuestions[AppState.shortIdx];
+                officialAnsText.innerText = currentQuestion.ans;
+                officialAnsBox.classList.remove("hidden");
+            });
+
+            confidenceBtn.addEventListener("click", () => {
+                AppState.shortConfidence[AppState.shortIdx] = !AppState.shortConfidence[AppState.shortIdx];
+                updateConfidenceBtn();
+                updateStats();
+            });
+
+            function updateConfidenceBtn() {
+                if (AppState.shortConfidence[AppState.shortIdx]) {
+                    confidenceBtn.innerHTML = `<i class="fa-solid fa-square-check text-teal-400"></i> <span class="text-teal-400">Marked as Confident</span>`;
+                } else {
+                    confidenceBtn.innerHTML = `<i class="fa-regular fa-square"></i> Mark as Confident`;
+                }
+            }
+
+            document.getElementById("short-prev-btn").addEventListener("click", () => {
+                if (AppState.shortIdx > 0) {
+                    AppState.shortIdx--;
+                    officialAnsBox.classList.add("hidden");
+                    render();
+                }
+            });
+
+            document.getElementById("short-next-btn").addEventListener("click", () => {
+                if (AppState.shortIdx < 9) {
+                    AppState.shortIdx++;
+                    officialAnsBox.classList.add("hidden");
+                    render();
+                }
+            });
+
+            render();
+        }
+
+        // Initialize MCQ Carousel
+        function initMCQCarousel() {
+            const mcqQText = document.getElementById("mcq-question-text");
+            const hintBtn = document.getElementById("mcq-hint-btn");
+            const hintBox = document.getElementById("mcq-hint-box");
+            const hintContent = document.getElementById("mcq-hint-content");
+            const optionsGrid = document.getElementById("mcq-options-grid");
+            const feedbackBox = document.getElementById("mcq-feedback-box");
+            const feedbackBadge = document.getElementById("mcq-feedback-badge");
+            const feedbackText = document.getElementById("mcq-feedback-text");
+            const progressText = document.getElementById("mcq-progress-text");
+            const progressBar = document.getElementById("mcq-progress-bar");
+            const runningScoreText = document.getElementById("mcq-running-score");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.toggle("hidden");
+            });
+
+            function render() {
+                const current = MCQQuestions[AppState.mcqIdx];
+                mcqQText.innerText = `${AppState.mcqIdx + 1}. ${current.q}`;
+                hintContent.innerText = current.hint;
+                hintBox.classList.add("hidden"); // close hint automatically
+
+                // Set Score bar
+                progressText.innerText = `Question ${AppState.mcqIdx + 1} of 10`;
+                progressBar.style.width = `${((AppState.mcqIdx + 1) / 10) * 100}%`;
+
+                // Render options
+                optionsGrid.innerHTML = "";
+                const letters = ['A', 'B', 'C', 'D'];
+                letters.forEach(letter => {
+                    const optVal = current.options[letter];
+                    const optBtn = document.createElement("button");
+                    optBtn.className = "w-full text-left bg-slate-900 hover:bg-slate-850 border border-slate-800 p-4 rounded-xl text-sm transition-all duration-150 flex items-start gap-3";
+                    optBtn.innerHTML = `
+                        <span class="w-6 h-6 shrink-0 bg-slate-950 border border-slate-700 text-slate-400 font-extrabold flex items-center justify-center rounded-md text-xs">${letter}</span>
+                        <span class="text-slate-300 font-medium leading-relaxed">${optVal}</span>
+                    `;
+
+                    // Handle selection event
+                    optBtn.addEventListener("click", () => handleSelect(letter));
+                    optionsGrid.appendChild(optBtn);
+                });
+
+                // Check if already answered
+                const savedAns = AppState.mcqAnswers[AppState.mcqIdx];
+                if (savedAns) {
+                    showSavedFeedback(savedAns);
+                } else {
+                    feedbackBox.classList.add("hidden");
+                }
+
+                // Update running score tally
+                updateMCQTally();
+            }
+
+            function handleSelect(letter) {
+                if (AppState.mcqAnswers[AppState.mcqIdx] !== null) return; // Freeze once chosen
+                AppState.mcqAnswers[AppState.mcqIdx] = letter;
+                showSavedFeedback(letter);
+                updateMCQTally();
+                updateStats();
+            }
+
+            function showSavedFeedback(selectedLetter) {
+                const current = MCQQuestions[AppState.mcqIdx];
+                feedbackBox.classList.remove("hidden");
+                feedbackText.innerText = current.feedback;
+
+                if (selectedLetter === current.correct) {
+                    feedbackBox.className = "mt-6 bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-5 space-y-2 transition-all";
+                    feedbackBadge.className = "px-2.5 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400";
+                    feedbackBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct Response`;
+                } else {
+                    feedbackBox.className = "mt-6 bg-rose-500/5 border border-rose-500/20 rounded-xl p-5 space-y-2 transition-all";
+                    feedbackBadge.className = "px-2.5 py-1 rounded text-xs font-bold bg-rose-500/20 text-rose-400";
+                    feedbackBadge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect Selection (Drafted: ${selectedLetter})`;
+                }
+
+                // Highlight correct and selected in options grid
+                const optionElements = optionsGrid.children;
+                const letterMap = { 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+                
+                // Make selected visual changes
+                for (let key in letterMap) {
+                    const el = optionElements[letterMap[key]];
+                    const indicatorSpan = el.querySelector("span");
+                    if (key === current.correct) {
+                        el.classList.add("border-emerald-500/60", "bg-emerald-500/5");
+                        indicatorSpan.className = "w-6 h-6 shrink-0 bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center rounded-md text-xs";
+                    } else if (key === selectedLetter) {
+                        el.classList.add("border-rose-500/60", "bg-rose-500/5");
+                        indicatorSpan.className = "w-6 h-6 shrink-0 bg-rose-500 text-white font-extrabold flex items-center justify-center rounded-md text-xs";
+                    }
+                }
+            }
+
+            function updateMCQTally() {
+                let attempted = 0;
+                let correct = 0;
+                AppState.mcqAnswers.forEach((ans, idx) => {
+                    if (ans !== null) {
+                        attempted++;
+                        if (ans === MCQQuestions[idx].correct) correct++;
+                    }
+                });
+                runningScoreText.innerText = `${correct} / ${attempted}`;
+            }
+
+            document.getElementById("mcq-prev-btn").addEventListener("click", () => {
+                if (AppState.mcqIdx > 0) {
+                    AppState.mcqIdx--;
+                    render();
+                }
+            });
+
+            document.getElementById("mcq-next-btn").addEventListener("click", () => {
+                if (AppState.mcqIdx < 9) {
+                    AppState.mcqIdx++;
+                    render();
+                }
+            });
+
+            render();
+        }
+
+        // Initialize Gamified Matching Game
+        function initMatchingGame() {
+            const termsCol = document.getElementById("game-terms-column");
+            const defsContainer = document.getElementById("game-definitions-container");
+            const scoreLabel = document.getElementById("game-score-label");
+            const evalText = document.getElementById("game-eval-text");
+
+            // Shuffle algorithm
+            function shuffle(array) {
+                let currentIndex = array.length, randomIndex;
+                while (currentIndex != 0) {
+                    randomIndex = Math.floor(Math.random() * currentIndex);
+                    currentIndex--;
+                    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+                }
+                return array;
+            }
+
+            let termsOrder = GlossaryData.map((x, i) => ({ term: x.term, originalIdx: i }));
+            let defsOrder = GlossaryData.map((x, i) => ({ def: x.def, originalIdx: i }));
+
+            // Initial shuffle
+            shuffle(termsOrder);
+            shuffle(defsOrder);
+
+            function renderBoard() {
+                termsCol.innerHTML = "";
+                defsContainer.innerHTML = "";
+
+                // Render left-side Term choices
+                termsOrder.forEach(item => {
+                    const btn = document.createElement("button");
+                    const isMatched = AppState.matchingSelections.matches[item.originalIdx] !== undefined;
+                    
+                    let bgStyle = "bg-slate-900 border-slate-800 text-slate-300 hover:border-teal-500/50 hover:bg-slate-850";
+                    if (AppState.matchingSelections.selectedTerm === item.originalIdx) {
+                        bgStyle = "bg-teal-500 text-slate-950 border-teal-400 font-extrabold scale-[1.02] shadow-lg shadow-teal-500/20";
+                    } else if (isMatched) {
+                        bgStyle = "bg-slate-950/60 border-slate-900 text-slate-600 line-through cursor-not-allowed pointer-events-none";
+                    }
+
+                    btn.className = `w-full lg:text-left text-center px-4 py-3 border rounded-xl text-xs font-semibold transition-all duration-200 ${bgStyle}`;
+                    btn.innerHTML = `<i class="fa-solid fa-tag text-[10px] mr-1.5 opacity-80"></i>${item.term}`;
+                    
+                    if (!isMatched) {
+                        btn.addEventListener("click", () => {
+                            AppState.matchingSelections.selectedTerm = item.originalIdx;
+                            renderBoard();
+                        });
+                    }
+                    termsCol.appendChild(btn);
+                });
+
+                // Render right-side Definitions slots
+                defsOrder.forEach(defItem => {
+                    const slot = document.createElement("div");
+                    const matchedTermIdx = AppState.matchingSelections.matches[defItem.originalIdx];
+                    const hasMatched = matchedTermIdx !== undefined;
+
+                    slot.className = "bg-slate-900/80 border border-slate-800 p-4 rounded-xl text-xs md:text-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all";
+                    
+                    let matchUI = "";
+                    if (hasMatched) {
+                        const matchedTerm = GlossaryData[matchedTermIdx].term;
+                        matchUI = `
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="bg-teal-500/10 text-teal-400 border border-teal-500/30 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                                    <i class="fa-solid fa-link text-[10px]"></i> ${matchedTerm}
+                                </span>
+                                <button class="text-rose-400 hover:text-rose-300 p-1 transition-colors" title="Disconnect selection" onclick="disconnectMatch(${defItem.originalIdx})">
+                                    <i class="fa-solid fa-circle-xmark text-sm"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        matchUI = `
+                            <button class="bg-slate-950 hover:bg-brand-900/30 text-teal-400 hover:text-teal-300 border border-slate-850 hover:border-teal-500/30 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1" onclick="assignSelectedTo(${defItem.originalIdx})">
+                                <i class="fa-solid fa-circle-plus"></i> Assign Active Term
+                            </button>
+                        `;
+                    }
+
+                    slot.innerHTML = `
+                        <div class="space-y-1 pr-4">
+                            <p class="text-slate-300 leading-relaxed font-medium">${defItem.def}</p>
+                        </div>
+                        ${matchUI}
+                    `;
+                    defsContainer.appendChild(slot);
+                });
+
+                // Update scoring badge label
+                const count = Object.keys(AppState.matchingSelections.matches).length;
+                scoreLabel.innerText = `Matches Assigned: ${count} / 14`;
+            }
+
+            window.assignSelectedTo = function(defIdx) {
+                if (AppState.matchingSelections.selectedTerm === null) {
+                    evalText.innerHTML = `<span class="text-amber-400"><i class="fa-solid fa-triangle-exclamation"></i> Action Required: Tap a term first, then assign it here!</span>`;
+                    return;
+                }
+                const termIdx = AppState.matchingSelections.selectedTerm;
+                
+                // Map the selection
+                AppState.matchingSelections.matches[defIdx] = termIdx;
+                AppState.matchingSelections.selectedTerm = null; // reset anchor selection
+                evalText.innerHTML = `<span class="text-teal-400"><i class="fa-solid fa-circle-check"></i> Term assigned! Match next or evaluate.</span>`;
+                renderBoard();
+                updateStats();
+            };
+
+            window.disconnectMatch = function(defIdx) {
+                delete AppState.matchingSelections.matches[defIdx];
+                renderBoard();
+                updateStats();
+            };
+
+            document.getElementById("game-reset-btn").addEventListener("click", () => {
+                AppState.matchingSelections.matches = {};
+                AppState.matchingSelections.selectedTerm = null;
+                evalText.innerHTML = "Board reset. Match terms to start the challenge.";
+                renderBoard();
+                updateStats();
+            });
+
+            document.getElementById("game-check-btn").addEventListener("click", () => {
+                const matches = AppState.matchingSelections.matches;
+                const totalAssigned = Object.keys(matches).length;
+
+                if (totalAssigned < 14) {
+                    evalText.innerHTML = `<span class="text-amber-400"><i class="fa-solid fa-lock"></i> Assign all 14 terms before verifying answers.</span>`;
+                    return;
+                }
+
+                let correctCount = 0;
+                // Verify each matches mapping
+                for (let defIdx in matches) {
+                    const termIdx = matches[defIdx];
+                    if (parseInt(defIdx) === parseInt(termIdx)) {
+                        correctCount++;
+                    }
+                }
+
+                if (correctCount === 14) {
+                    evalText.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-trophy"></i> Masterclass! 14/14 Correct matches! Knowledge verified.</span>`;
+                } else {
+                    evalText.innerHTML = `<span class="text-rose-400 font-bold"><i class="fa-solid fa-square-poll-vertical"></i> Finished verification: ${correctCount} / 14 correctly matched. Reset or update discrepancies!</span>`;
+                }
+                updateStats();
+            });
+
+            renderBoard();
+        }
+
+        // Live stats update loop
+        function updateStats() {
+            // Count completed short answers (length >= 15)
+            const completedSA = AppState.shortAnswers.filter(a => a.trim().length >= 15).length;
+            document.getElementById("stat-short-answers").innerText = `${completedSA} / 10`;
+
+            // Calculate current MCQ score percent
+            let mcqAttempted = 0;
+            let mcqCorrect = 0;
+            AppState.mcqAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    mcqAttempted++;
+                    if (ans === MCQQuestions[idx].correct) mcqCorrect++;
+                }
+            });
+            const mcqPercent = mcqAttempted > 0 ? Math.round((mcqCorrect / mcqAttempted) * 100) : 0;
+            document.getElementById("stat-mcq-score").innerText = `${mcqPercent}%`;
+
+            // Matching Game accuracy
+            let matches = AppState.matchingSelections.matches;
+            let matchCorrect = 0;
+            for (let defIdx in matches) {
+                const termIdx = matches[defIdx];
+                if (parseInt(defIdx) === parseInt(termIdx)) {
+                    matchCorrect++;
+                }
+            }
+            document.getElementById("stat-match-score").innerText = `${matchCorrect} / 14`;
+        }
+
+        // Custom Print / Dossier generator
+        document.getElementById("export-dossier-btn").addEventListener("click", () => {
+            const printWindow = window.open("", "_blank");
+            
+            // Build printable layout with current user responses dynamically injected
+            let shortRows = "";
+            ShortAnswerQuestions.forEach((q, idx) => {
+                const userDraft = AppState.shortAnswers[idx] || "Not attempted.";
+                const isConfident = AppState.shortConfidence[idx] ? "Confident" : "Review Needed";
+                shortRows += `
+                    <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+                        <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #1e293b;">Question ${idx+1}: ${q.q}</h4>
+                        <p style="margin: 0 0 8px 0; font-size: 13px; color: #475569; font-style: italic; background: #f8fafc; padding: 10px; border-left: 3px solid #0d9488;">
+                            <strong>Your Draft:</strong> ${userDraft}
+                        </p>
+                        <p style="margin: 0 0 8px 0; font-size: 13px; color: #1e293b;">
+                            <strong>Official Answer:</strong> ${q.ans}
+                        </p>
+                        <span style="display: inline-block; font-size: 11px; background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 4px; font-weight: bold;">
+                            Self-Assessment: ${isConfident}
+                        </span>
+                    </div>
+                `;
+            });
+
+            let mcqRows = "";
+            MCQQuestions.forEach((q, idx) => {
+                const userAns = AppState.mcqAnswers[idx] || "Unanswered";
+                const isCorrect = userAns === q.correct ? "✓ Correct" : "✗ Incorrect";
+                mcqRows += `
+                    <tr style="border-bottom: 1px solid #e2e8f0; font-size: 12px;">
+                        <td style="padding: 10px; color: #1e293b;">Question ${idx+1}</td>
+                        <td style="padding: 10px; color: #475569;">${q.q}</td>
+                        <td style="padding: 10px; font-weight: bold; color: #1e293b;">${userAns}</td>
+                        <td style="padding: 10px; font-weight: bold; color: #1e293b;">${q.correct}</td>
+                        <td style="padding: 10px; font-weight: bold; color: ${userAns === q.correct ? '#0f766e' : '#b91c1c'};">${isCorrect}</td>
+                    </tr>
+                `;
+            });
+
+            let matches = AppState.matchingSelections.matches;
+            let matchCorrect = 0;
+            for (let defIdx in matches) {
+                const termIdx = matches[defIdx];
+                if (parseInt(defIdx) === parseInt(termIdx)) {
+                    matchCorrect++;
+                }
+            }
+
+            const htmlContent = `
+                <html>
+                <head>
+                    <title>Strategic Benefits Realisation & Management Dossier</title>
+                    <style>
+                        body { font-family: 'Segoe UI', system-ui, sans-serif; padding: 40px; color: #334155; line-height: 1.6; }
+                        h1 { color: #0f172a; margin-bottom: 4px; font-size: 24px; }
+                        h2 { color: #0f766e; margin-top: 30px; border-bottom: 2px solid #0d9488; padding-bottom: 6px; font-size: 18px; }
+                        .stats-grid { display: grid; grid-template-cols: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+                        .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px; }
+                        .stat-val { font-size: 20px; font-weight: bold; color: #0d9488; display: block; margin-top: 4px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        th { background: #f1f5f9; text-align: left; padding: 10px; font-size: 12px; text-transform: uppercase; color: #475569; }
+                    </style>
+                </head>
+                <body>
+                    <div style="border-bottom: 3px double #e2e8f0; padding-bottom: 20px;">
+                        <h1>Strategic Benefits Realisation and Management Portfolio Dossier</h1>
+                        <p style="margin: 0; color: #64748b; font-size: 14px;">Module 10 Comprehensive Curriculum Reflection &amp; Knowledge Artifact</p>
+                        <p style="margin: 6px 0 0 0; color: #0f766e; font-size: 12px; font-weight: bold;">Candidate: Anmoal Thethi | Published on: June 28, 2026</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold;">Short Answer Scorecard</span>
+                            <span class="stat-val">${AppState.shortAnswers.filter(a => a.trim().length >= 15).length} / 10 Completed</span>
+                        </div>
+                        <div class="stat-card">
+                            <span style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold;">MCQ Correct Rate</span>
+                            <span class="stat-val" id="mcq-final-score">Generating...</span>
+                        </div>
+                        <div class="stat-card">
+                            <span style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold;">Glossary Match Matchmaker</span>
+                            <span class="stat-val">${matchCorrect} / 14 Correct</span>
+                        </div>
+                    </div>
+
+                    <h2>1. Core Short-Answer Practice Outputs</h2>
+                    <div>${shortRows}</div>
+
+                    <h2>2. Multiple-Choice Sandbox Performance Metrics</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Index</th>
+                                <th>Business Question Case</th>
+                                <th>Your Selection</th>
+                                <th>Correct Code</th>
+                                <th>Verification</th>
+                            </tr>
+                        </thead>
+                        <tbody>${mcqRows}</tbody>
+                    </table>
+
+                    <div style="margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; text-align: center; font-size: 11px; color: #94a3b8;">
+                        Securely generated via the Module 10 Strategic Management Study Tool - Designed by Anmoal Thethi
+                    </div>
+
+                    <script>
+                        // Calculate final precise MCQ score for printing
+                        let attempted = 0;
+                        let correct = 0;
+                        const userAnswers = JSON.parse('${JSON.stringify(AppState.mcqAnswers)}');
+                        const correctKeys = ["B", "B", "C", "B", "C", "D", "B", "B", "A", "B"];
+                        userAnswers.forEach((ans, idx) => {
+                            if (ans !== null) {
+                                attempted++;
+                                if (ans === correctKeys[idx]) correct++;
+                            }
+                        });
+                        const pct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+                        document.getElementById('mcq-final-score').innerText = pct + '% (' + correct + '/' + attempted + ')';
+                        
+                        window.onload = function() {
+                            window.print();
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(htmlContent);
+            printWindow.document.close();
+        });
+    </script>
+</body>
+</html>
